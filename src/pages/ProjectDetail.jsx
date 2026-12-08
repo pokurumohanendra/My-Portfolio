@@ -31,7 +31,7 @@ export default function ProjectDetail() {
   if (!project) {
     return (
       <section className="min-h-[70vh] flex items-center">
-        <Seo title="Project not found" />
+        <Seo title="Project not found" noindex />
         <div className="wrap py-32">
           <p className="eyebrow mb-4">Not found</p>
           <h1 className="text-4xl text-ink">That project doesn't exist</h1>

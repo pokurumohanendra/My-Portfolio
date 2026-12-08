@@ -33,7 +33,7 @@ export async function fetchRepos(username, signal) {
 
   if (!Array.isArray(repos)) throw new Error("GitHub activity is unavailable");
   const ordered = repos
-    .filter((r) => !r.fork && !r.archived)
+    .filter((r) => !r.private && !r.fork && !r.archived)
     .sort((a, b) => (Date.parse(b.pushed_at) || 0) - (Date.parse(a.pushed_at) || 0));
 
   // The Netlify function caches commit dates. Local development and other hosts
@@ -44,13 +44,15 @@ export async function fetchRepos(username, signal) {
       try {
         const url = `https://api.github.com/repos/${encodeURIComponent(username)}/${encodeURIComponent(repo.name)}/commits?per_page=1`;
         const res = await fetch(url, { signal, headers: { Accept: "application/vnd.github+json" } });
-        if (!res.ok) return { ...repo, last_commit_at: null };
+        if (res.status === 404 || res.status === 409) return { ...repo, last_commit_at: null };
+        if (!res.ok) throw new Error(`GitHub returned ${res.status}`);
         const commits = await res.json();
+        if (!Array.isArray(commits)) throw new Error("Invalid GitHub commits response");
         const date = commits[0]?.commit?.committer?.date;
         return { ...repo, last_commit_at: date && Number.isFinite(Date.parse(date)) ? date : null };
       } catch (error) {
         if (signal?.aborted || (error instanceof Error && error.name === "AbortError")) throw error;
-        return { ...repo, last_commit_at: null };
+        throw error;
       }
     }),
   );

@@ -7,7 +7,7 @@ export default function NotFound() {
 
   return (
     <section className="min-h-[70vh] flex items-center">
-      <Seo title="Page not found" />
+      <Seo title="Page not found" noindex />
       <div className="wrap py-32">
         <p className="eyebrow mb-4">Error 404</p>
         <h1 className="text-5xl sm:text-6xl text-ink">Page not found</h1>

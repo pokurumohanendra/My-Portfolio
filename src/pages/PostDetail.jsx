@@ -44,7 +44,7 @@ export default function PostDetail() {
   if (!post) {
     return (
       <section className="min-h-[70vh] flex items-center">
-        <Seo title="Post not found" />
+        <Seo title="Post not found" noindex />
         <div className="wrap py-32">
           <p className="eyebrow mb-4">Not found</p>
           <h1 className="text-4xl text-ink">That post doesn't exist</h1>

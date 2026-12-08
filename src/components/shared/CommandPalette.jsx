@@ -21,6 +21,7 @@ export default function CommandPalette() {
   const [active, setActive] = useState(0);
   const inputRef = useRef(null);
   const listRef = useRef(null);
+  const dialogRef = useRef(null);
   const navigate = useNavigate();
   const { goToSection } = useSectionNav();
   const { isDark, toggleTheme } = useTheme();
@@ -46,11 +47,15 @@ export default function CommandPalette() {
 
   useEffect(() => {
     if (!open) return;
-    inputRef.current?.focus();
+    const previouslyFocused = document.activeElement;
+    inputRef.current?.focus({ preventScroll: true });
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = prev;
+      if (previouslyFocused instanceof HTMLElement && previouslyFocused.isConnected) {
+        previouslyFocused.focus({ preventScroll: true });
+      }
     };
   }, [open]);
 
@@ -121,7 +126,20 @@ export default function CommandPalette() {
   }, [index, items]);
 
   const onKeyDown = (e) => {
-    if (e.key === "Escape") {
+    if (e.key === "Tab") {
+      const focusable = Array.from(dialogRef.current?.querySelectorAll(
+        'input:not([disabled]), button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])',
+      ) || []);
+      if (!focusable.length) {
+        e.preventDefault();
+        return;
+      }
+      const current = focusable.indexOf(document.activeElement);
+      if ((e.shiftKey && current <= 0) || (!e.shiftKey && (current === -1 || current === focusable.length - 1))) {
+        e.preventDefault();
+        (e.shiftKey ? focusable[focusable.length - 1] : focusable[0]).focus();
+      }
+    } else if (e.key === "Escape") {
       e.preventDefault();
       close();
     } else if (e.key === "ArrowDown") {
@@ -143,6 +161,7 @@ export default function CommandPalette() {
   return (
     <div className="palette-backdrop" onMouseDown={close}>
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label="Command palette"
@@ -167,7 +186,7 @@ export default function CommandPalette() {
             placeholder="Search sections, projects, actions…"
             className="w-full bg-transparent py-4 text-ink placeholder:text-ink-3 outline-none"
           />
-          <span className="kbd shrink-0">Esc</span>
+          <button type="button" onClick={close} className="kbd shrink-0" aria-label="Close command palette">Esc</button>
         </div>
 
         <ul

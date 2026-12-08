@@ -80,5 +80,9 @@ the visitor's default email application.
 ## Deployment
 
 Deploy to Netlify so the cached GitHub activity function in `netlify/functions/` is available.
-When moving to a custom domain, update `SITE_URL` in the Netlify build environment; the SEO build
-script uses it for canonical links, robots, and the sitemap.
+Optionally set `GITHUB_TOKEN` as a server-side Netlify environment variable to increase the GitHub
+API rate limit. Use a token with only the permissions needed to read public repositories; never
+prefix it with `VITE_` or expose it to the browser. Without a token, public unauthenticated access
+still works within GitHub's rate limits.
+When moving to a custom domain, update `siteUrl` in `src/config/site.config.js`. The Vite build,
+page metadata, robots file, and sitemap all use that value.
