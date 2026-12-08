@@ -46,7 +46,7 @@ function ProjectRow({ project }) {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-sm md:col-start-2">
-          <span className="font-mono text-ink-3">{project.year}</span>
+          <span className="font-mono text-ink-3">{project.year}{project.status && ` · ${project.status}`}</span>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 md:justify-end">
             {repositories.map((repository) => (
               <ExternalLink key={repository.url} href={repository.url} className="link">
@@ -73,6 +73,24 @@ function ProjectList({ items }) {
     <ul className="border-t border-line">
       {items.map((project) => (
         <ProjectRow key={project.id} project={project} />
+      ))}
+    </ul>
+  );
+}
+
+function ProjectArchive({ items }) {
+  return (
+    <ul className="border-t border-line">
+      {items.map((project) => (
+        <li key={project.id} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-line py-4">
+          <div>
+            <Link to={`/projects/${project.id}`} className="font-medium text-ink hover:text-accent">
+              {project.title}
+            </Link>
+            <p className="mt-1 text-sm text-ink-2">{project.shortDesc}</p>
+          </div>
+          <span className="font-mono text-sm text-ink-3">{project.year}</span>
+        </li>
       ))}
     </ul>
   );
@@ -105,10 +123,10 @@ function ProjectResults({ projects, curated, onReset }) {
             Earlier projects ({earlier.length})
           </summary>
           <p className="mt-2 mb-5 max-w-2xl text-sm leading-relaxed text-ink-3">
-            Earlier frontend and learning projects that show the progression into full-stack
-            production work.
+            Personal projects completed before joining NearEstate, showing my progression from
+            web fundamentals to full-stack development.
           </p>
-          <ProjectList items={earlier} />
+          <ProjectArchive items={earlier} />
         </details>
       )}
     </div>
@@ -147,7 +165,7 @@ export default function Projects() {
     <Section
       id="projects"
       title="Projects"
-      subtitle="Production work from NearEstate, freelance client work, and personal projects built while learning."
+      subtitle="Production work at NearEstate, freelance delivery, and personal projects from my learning and ongoing development."
     >
       <Reveal className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between mb-2">
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects by type">

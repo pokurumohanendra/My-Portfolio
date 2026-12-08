@@ -32,7 +32,7 @@ function Field({ id, label, error, children }) {
       <label htmlFor={id}>{label}</label>
       {children}
       {error && (
-        <p className="error" role="alert">
+        <p id={`${id}-error`} className="error" role="alert">
           {error.message}
         </p>
       )}
@@ -140,6 +140,8 @@ export default function Contact() {
               <Field id="name" label="Name" error={errors.name}>
                 <input
                   id="name"
+                  aria-invalid={!!errors.name}
+                  aria-describedby={errors.name ? "name-error" : undefined}
                   autoComplete="name"
                   placeholder="Your name"
                   {...register("name", { required: "Please enter your name." })}
@@ -148,6 +150,8 @@ export default function Contact() {
               <Field id="email" label="Email" error={errors.email}>
                 <input
                   id="email"
+                  aria-invalid={!!errors.email}
+                  aria-describedby={errors.email ? "email-error" : undefined}
                   type="email"
                   autoComplete="email"
                   placeholder="you@example.com"
@@ -165,6 +169,8 @@ export default function Contact() {
             <Field id="subject" label="Subject" error={errors.subject}>
               <input
                 id="subject"
+                aria-invalid={!!errors.subject}
+                aria-describedby={errors.subject ? "subject-error" : undefined}
                 placeholder="What is this about?"
                 {...register("subject", { required: "Please add a subject." })}
               />
@@ -173,6 +179,8 @@ export default function Contact() {
             <Field id="message" label="Message" error={errors.message}>
               <textarea
                 id="message"
+                aria-invalid={!!errors.message}
+                aria-describedby={errors.message ? "message-error" : undefined}
                 rows={6}
                 placeholder="A few lines about the role or project."
                 {...register("message", {

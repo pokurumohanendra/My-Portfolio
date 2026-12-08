@@ -5,10 +5,10 @@ import Reveal from "../shared/Reveal";
 import { siteConfig } from "../../config/site.config";
 
 const figures = [
-  { value: "13", label: "Live applications" },
-  { value: "34", label: "Database tables migrated" },
-  { value: "24+", label: "API modules" },
-  { value: "10+", label: "Third-party integrations" },
+  { value: "2", label: "NearEstate products" },
+  { value: "34", label: "Tables in CRM migration" },
+  { value: "24+", label: "CRM API modules in migration" },
+  { value: "5+", label: "RealView360 integrations" },
 ];
 
 const strengths = [
@@ -45,24 +45,19 @@ export default function About() {
         <Reveal className="space-y-5 prose-body text-lg">
           <p>
             I'm a full stack developer with production experience building real-estate SaaS
-            applications. I joined NearEstate as an intern in July 2026 and transitioned to a
-            full-time Full Stack Developer role in November 2026. I work across two live products:
-            RealView360, a property discovery platform, and CRM.NearEstate, a multi-tenant real estate CRM.
+            applications. After building my full-stack foundation through personal projects, I
+            joined NearEstate as a full-time Full Stack Developer in November 2025. I contribute
+            to RealView360, a property discovery platform, and CRM.NearEstate, a multi-tenant CRM.
           </p>
           <p>
-            My day-to-day covers REST APIs, authentication and authorization, and payment and
-            messaging integrations, using React, Next.js, Node.js, Express.js, and PostgreSQL,
-            shipped as containerized services with CI/CD.
+            My work spans frontend features, REST APIs, PostgreSQL, security, integrations, and
+            deployment. I've contributed to a CRM migration across 34 tables and 24+ API modules,
+            resolved an authentication bypass, and built features for property search, tours,
+            billing, and messaging.
           </p>
           <p>
-            Recent work includes a multi-tenant CRM migration across 34 PostgreSQL tables, a fix
-            for a production authentication bypass, and customer-facing features from search and
-            virtual tours to billing and messaging.
-          </p>
-          <p>
-            I'm now growing toward AI and Forward Deployed Engineering: working closely with users,
-            understanding operational problems, and combining full-stack systems with practical AI
-            capabilities to deliver solutions in real environments.
+            I'm interested in Forward Deployed Engineering and practical AI: working closely with
+            users to understand operational problems and build useful solutions.
           </p>
 
           <Button href={siteConfig.resumeUrl} download variant="line" className="mt-8">

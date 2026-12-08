@@ -22,6 +22,9 @@ export const skillCategories = [
     skills: [
       { name: "Node.js" },
       { name: "Express.js" },
+      { name: "Python" },
+      { name: "Django REST Framework" },
+      { name: "FastAPI" },
       { name: "Zod" },
       { name: "REST APIs", match: "rest api" },
       { name: "Supabase Auth", match: "supabase" },
@@ -68,6 +71,5 @@ export const skillCategories = [
 export const learningNow = [
   { name: "AI application engineering" },
   { name: "LLM integrations" },
-  { name: "Forward Deployed Engineering" },
   { name: "Redis" },
 ];

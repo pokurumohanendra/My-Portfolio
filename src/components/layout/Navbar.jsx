@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { HiMenuAlt3, HiX, HiOutlineSearch } from "react-icons/hi";
 import { HiMoon, HiSun } from "react-icons/hi2";
 import { useScrollSpy } from "../../hooks/useScrollSpy";
@@ -16,6 +16,7 @@ const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigat
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const pendingNavigation = useRef(null);
   const active = useScrollSpy(sectionIds);
   const progress = useScrollProgress();
   const { isDark, toggleTheme } = useTheme();
@@ -31,14 +32,54 @@ export default function Navbar() {
 
   useEffect(() => {
     if (!menuOpen) return;
-    const onKey = (e) => e.key === "Escape" && setMenuOpen(false);
+    const onKey = (e) => {
+      if (e.key === "Escape" || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) {
+        setMenuOpen(false);
+      }
+    };
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onBreakpointChange = (event) => event.matches && setMenuOpen(false);
+    const scrollY = window.scrollY;
+    const body = document.body;
+    const previous = {
+      position: body.style.position,
+      top: body.style.top,
+      width: body.style.width,
+      overflow: body.style.overflow,
+    };
+    Object.assign(body.style, { position: "fixed", top: `-${scrollY}px`, width: "100%", overflow: "hidden" });
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    desktop.addEventListener("change", onBreakpointChange);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", onBreakpointChange);
+      Object.assign(body.style, previous);
+      window.scrollTo({ top: scrollY, behavior: "instant" });
+      const navigate = pendingNavigation.current;
+      pendingNavigation.current = null;
+      navigate?.();
+    };
   }, [menuOpen]);
 
   const go = (id) => {
-    goToSection(id);
+    if (menuOpen) {
+      pendingNavigation.current = () => goToSection(id);
+      setMenuOpen(false);
+    } else {
+      goToSection(id);
+    }
+  };
+
+  const goHome = () => {
+    if (menuOpen) {
+      pendingNavigation.current = goToTop;
+      setMenuOpen(false);
+    } else goToTop();
+  };
+
+  const showPalette = () => {
     setMenuOpen(false);
+    openPalette(true);
   };
 
   return (
@@ -56,7 +97,7 @@ export default function Navbar() {
       <div className="wrap">
         <nav className="flex items-center justify-between h-16" aria-label="Primary">
           <button
-            onClick={goToTop}
+            onClick={goHome}
             className="font-serif text-base sm:text-lg font-semibold text-ink hover:text-accent transition-colors whitespace-nowrap"
             aria-label={`${siteConfig.displayName}, back to top`}
           >
@@ -79,7 +120,7 @@ export default function Navbar() {
 
           <div className="flex items-center gap-1.5">
             <button
-              onClick={() => openPalette(true)}
+              onClick={showPalette}
               className="hidden md:inline-flex items-center gap-2 h-9 px-2.5 rounded-lg border border-line text-sm text-ink-3 hover:text-ink hover:border-ink-3 transition-colors"
               aria-label="Open command palette"
             >
@@ -88,7 +129,7 @@ export default function Navbar() {
             </button>
 
             <button
-              onClick={() => openPalette(true)}
+              onClick={showPalette}
               className="icon-btn md:hidden"
               aria-label="Open command palette"
             >
@@ -118,6 +159,7 @@ export default function Navbar() {
               className="icon-btn lg:hidden"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
             >
               {menuOpen ? <HiX size={22} /> : <HiMenuAlt3 size={22} />}
             </button>
@@ -126,7 +168,7 @@ export default function Navbar() {
       </div>
 
       {menuOpen && (
-        <div className="lg:hidden border-t border-line bg-paper">
+        <div id="mobile-menu" className="lg:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-line bg-paper">
           <ul className="wrap py-3">
             {sections.map((s) => (
               <li key={s.id}>

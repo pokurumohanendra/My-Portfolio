@@ -2,87 +2,76 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://pokuru-mohanendra.is-a.dev/</loc>
-    <lastmod>2026-11-20</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://pokuru-mohanendra.is-a.dev/projects/realview360</loc>
-    <lastmod>2026-11-20</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://pokuru-mohanendra.is-a.dev/projects/crm-nearestate</loc>
-    <lastmod>2026-11-20</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pokuru-mohanendra.is-a.dev/projects/leadzz-crm</loc>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://pokuru-mohanendra.is-a.dev/projects/guru-real-estate</loc>
-    <lastmod>2026-11-20</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://pokuru-mohanendra.is-a.dev/projects/classroom-management</loc>
-    <lastmod>2026-11-20</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://pokuru-mohanendra.is-a.dev/projects/the-wild-oasis</loc>
-    <lastmod>2026-11-20</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://pokuru-mohanendra.is-a.dev/projects/usepopcorn</loc>
-    <lastmod>2026-11-20</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://pokuru-mohanendra.is-a.dev/projects/classy-weather</loc>
-    <lastmod>2026-11-20</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://pokuru-mohanendra.is-a.dev/projects/the-atomic-blog</loc>
-    <lastmod>2026-11-20</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://pokuru-mohanendra.is-a.dev/projects/enjoy-your-trip</loc>
-    <lastmod>2026-11-20</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://pokuru-mohanendra.is-a.dev/projects/favorite-movies</loc>
-    <lastmod>2026-11-20</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://pokuru-mohanendra.is-a.dev/projects/monster-killer</loc>
-    <lastmod>2026-11-20</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://pokuru-mohanendra.is-a.dev/projects/omnifood</loc>
-    <lastmod>2026-11-20</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://pokuru-mohanendra.is-a.dev/projects/lisbon-chair-shop</loc>
-    <lastmod>2026-11-20</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://pokuru-mohanendra.is-a.dev/projects/the-code-magazine</loc>
-    <lastmod>2026-11-20</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://pokuru-mohanendra.is-a.dev/writing/tenant-isolation-in-a-shared-postgres-schema</loc>
-    <lastmod>2026-10-04</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pokuru-mohanendra.is-a.dev/writing/handling-webhooks-safely</loc>
-    <lastmod>2026-10-04</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <priority>0.6</priority>
   </url>
 </urlset>

@@ -8,6 +8,59 @@
 // decisions: [{ title, detail }]
 
 export const caseStudies = {
+  "leadzz-crm": {
+    architecture: {
+      stages: [
+        {
+          title: "Browser",
+          nodes: [{ name: "React + TypeScript", note: "CRM workflows, analytics, and AI suggestions" }],
+        },
+        {
+          title: "Django REST API",
+          nodes: [
+            { name: "Organization and role checks", note: "Tenant-scoped access and CRM mutations" },
+            { name: "Transactional workflows", note: "Lead conversion and stage history" },
+          ],
+        },
+        {
+          title: "Data and AI services",
+          nodes: [
+            { name: "PostgreSQL", note: "CRM records, memberships, and audit history" },
+            { name: "FastAPI AI service", note: "Structured, advisory responses from scoped context" },
+          ],
+        },
+        {
+          title: "AI provider",
+          external: true,
+          nodes: [{ name: "OpenAI-compatible provider", note: "Receives selected CRM context" }],
+        },
+      ],
+      caption:
+        "Django accesses PostgreSQL and the AI service through separate paths. The AI service uses an external provider; deployment is still being prepared.",
+    },
+    decisions: [
+      {
+        title: "Enforce organization access on the server",
+        detail:
+          "Django checks membership, roles, and organization-scoped relationships before handling CRM requests; frontend controls provide an additional usability layer.",
+      },
+      {
+        title: "Keep lead conversion consistent",
+        detail:
+          "A database transaction and row lock protect conversion while the contact, deal, and history are created together. Invalid conversions do not leave a partial workflow behind.",
+      },
+      {
+        title: "Separate advisory AI from CRM mutations",
+        detail:
+          "The API prepares selected tenant-scoped context for the internal AI service and validates structured results. Suggestions and drafts are advisory rather than automatic changes to CRM records.",
+      },
+      {
+        title: "Prepare for operations before public deployment",
+        detail:
+          "The project includes health checks, audit logs, throttling, tests, and documented backup and recovery procedures. Hosting, production monitoring, and security decisions remain to be completed.",
+      },
+    ],
+  },
   realview360: {
     architecture: {
       stages: [

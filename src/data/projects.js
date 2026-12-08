@@ -95,6 +95,40 @@ export const projects = [
     year: 2026,
   },
   {
+    id: "leadzz-crm",
+    featured: true,
+    type: "Personal",
+    status: "In development",
+    role: "Full Stack Developer",
+    scope: "CRM interface, Django API, data workflows, AI service, and deployment preparation",
+    team: "Personal project",
+    sourceAccess: "GitHub repository (test branch)",
+    title: "Leadzz CRM",
+    shortDesc:
+      "A multi-tenant CRM for leads, deals, and follow-ups, with advisory AI and organization-level access controls.",
+    description:
+      "An in-development CRM that brings contacts, leads, sales pipelines, deals, activities, and analytics into organization workspaces. A React and TypeScript interface connects to a Django REST API and PostgreSQL, while a separate FastAPI service provides contextual AI insights, customer summaries, deal recommendations, and follow-up drafts. AI suggestions are advisory; they do not silently change CRM records.",
+    problem:
+      "Sales teams need a clear view of their leads, customer history, deals, and follow-ups. When those workflows are fragmented, it can be harder to understand the pipeline and decide what to do next, especially when multiple organizations need separate workspaces and access controls.",
+    marketOpportunity:
+      "Leadzz explores a focused workflow for teams that want sales records and contextual AI assistance together, with users reviewing suggestions before taking action. Established CRM products already offer sales and AI features; whether this particular approach addresses an unmet need still requires customer research and validation.",
+    solution:
+      "Built tenant-scoped CRM workflows with five organization roles, configurable pipelines, lead and deal histories, and analytics. Qualified lead conversion creates a contact, deal, and history in one transaction. The API prepares organization-scoped context for an internal AI service, which returns structured recommendations and drafts for users to review.",
+    techStack: ["React", "TypeScript", "Python", "Django REST Framework", "PostgreSQL", "FastAPI", "Docker Compose", "TanStack Query"],
+    category: "fullstack",
+    highlights: ["Five organization roles", "Transactional lead conversion", "Advisory AI, with user review"],
+    repos: [
+      { label: "Repository (test branch)", url: "https://github.com/pokurumohanendra/Leadzz-CRM/tree/test" },
+    ],
+    challenges:
+      "Keeping customer records, role permissions, and related objects scoped to the correct organization while connecting CRM workflows to a separate AI service. Lead conversion also needs to stay consistent when validation fails or concurrent requests occur.",
+    learnings:
+      "Designing transaction-backed CRM workflows, enforcing permissions on the API, building bounded context for AI requests, and preparing a multi-service application for deployment.",
+    futureImprovements:
+      "Complete the public deployment and verify its security, monitoring, backups, and recovery. Billing, WhatsApp, and external CRM integrations are future features; validate the product with prospective users before making market or business-impact claims.",
+    year: 2026,
+  },
+  {
     id: "guru-real-estate",
     featured: true,
     role: "Freelance Full Stack Developer",
@@ -145,6 +179,11 @@ export const projects = [
   },
   {
     id: "classroom-management",
+    featured: true,
+    role: "Full Stack Developer",
+    scope: "React administration interface, Express API, authentication, and PostgreSQL data model",
+    team: "Personal project",
+    sourceAccess: "Public source repositories",
     type: "Personal",
     title: "Classroom Management",
     shortDesc:
@@ -182,7 +221,7 @@ export const projects = [
     demoNote: "The live app opens at a sign-in screen. Use Sign up to create an account and explore.",
     futureImprovements:
       "Add automated tests for the API routes and generate API documentation.",
-    year: 2026,
+    year: 2025,
   },
   {
     id: "the-wild-oasis",
@@ -247,7 +286,7 @@ export const projects = [
       "Designing complementary customer and operational applications around a shared backend, applying server rendering and cache revalidation in Next.js, securing OAuth-backed server actions, and managing dashboard server state with TanStack Query.",
     futureImprovements:
       "Separate anonymous and privileged Supabase clients, move all configuration into environment variables, add automated tests and CI, and deploy both applications with production OAuth callbacks.",
-    year: 2026,
+    year: 2025,
   },
   {
     id: "usepopcorn",
@@ -272,7 +311,7 @@ export const projects = [
       "Custom React hooks (useLocalStorage, useKey, debounced fetch), working with a third-party REST API, and persisting client-side state reliably.",
     futureImprovements:
       "Add streaming-availability lookups and shareable watched-list exports.",
-    year: 2026,
+    year: 2025,
   },
   {
     id: "classy-weather",

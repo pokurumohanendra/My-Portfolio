@@ -13,8 +13,13 @@ export const posts = [
     slug: "tenant-isolation-in-a-shared-postgres-schema",
     title: "Keeping tenants apart in a shared PostgreSQL schema",
     date: "2026-10-04",
+    updatedAt: "2026-12-08",
     summary:
-      "How to guarantee one customer never sees another's rows when a single-tenant app becomes multi-tenant SaaS.",
+      "Practical layers for protecting tenant data when a single-tenant app becomes multi-tenant SaaS.",
+    references: [
+      { label: "PostgreSQL row security policies", url: "https://www.postgresql.org/docs/current/ddl-rowsecurity.html" },
+      { label: "PostgreSQL configuration functions", url: "https://www.postgresql.org/docs/current/functions-admin.html" },
+    ],
     tags: ["PostgreSQL", "Multi-tenancy", "Security"],
     content: [
       {
@@ -29,7 +34,7 @@ export const posts = [
       {
         type: "code",
         lang: "sql",
-        text: "ALTER TABLE contacts\n  ADD COLUMN tenant_id uuid NOT NULL REFERENCES tenants (id);\n\nCREATE INDEX contacts_tenant_created_idx\n  ON contacts (tenant_id, created_at DESC);",
+        text: "-- For an existing table, add the column before enforcing NOT NULL.\nALTER TABLE contacts ADD COLUMN tenant_id uuid REFERENCES tenants (id);\n\n-- Backfill and validate tenant_id for every existing row first.\nALTER TABLE contacts ALTER COLUMN tenant_id SET NOT NULL;\n\nCREATE INDEX contacts_tenant_created_idx\n  ON contacts (tenant_id, created_at DESC);",
       },
       { type: "h2", text: "Never trust the request for the tenant" },
       {
@@ -44,12 +49,20 @@ export const posts = [
       { type: "h2", text: "Make the safe path the easy path" },
       {
         type: "p",
-        text: "If every developer has to remember the tenant filter, someone eventually forgets it. Wrap data access in helpers that require a tenant id and refuse to run without one. PostgreSQL's row-level security is a useful second layer: even a query that forgets its filter returns nothing for the wrong tenant.",
+        text: "If every developer has to remember the tenant filter, someone eventually forgets it. Wrap data access in helpers that require a tenant id and refuse to run without one. PostgreSQL row-level security (RLS) can add a second layer, but it is effective only when the application role is actually subject to the policy.",
       },
       {
         type: "code",
         lang: "sql",
-        text: "ALTER TABLE contacts ENABLE ROW LEVEL SECURITY;\n\nCREATE POLICY tenant_isolation ON contacts\n  USING (tenant_id = current_setting('app.tenant_id')::uuid);",
+        text: "ALTER TABLE contacts ENABLE ROW LEVEL SECURITY;\n\nCREATE POLICY tenant_isolation ON contacts\n  USING (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid)\n  WITH CHECK (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid);",
+      },
+      {
+        type: "p",
+        text: "Table owners normally bypass RLS; superusers and roles with BYPASSRLS always do. Use a restricted application role that does not own the table, and test with that role. FORCE ROW LEVEL SECURITY can subject the owner to policies, but it does not restrict superusers or BYPASSRLS roles.",
+      },
+      {
+        type: "p",
+        text: "This example assumes a trusted server sets app.tenant_id from the verified session on the same database connection and transaction as the query. Use transaction-local configuration, such as set_config('app.tenant_id', tenantId, true), for every transaction, and ensure pooled connections do not retain session-level tenant settings. Do not allow untrusted clients to choose the value or execute arbitrary SQL with the application role. An unset or empty setting makes this policy deny access; test reads, writes, connection reuse, and every applicable policy.",
       },
       { type: "h2", text: "Test the boundary, not just the happy path" },
       {
@@ -71,8 +84,12 @@ export const posts = [
     slug: "handling-webhooks-safely",
     title: "Handling webhooks safely: signatures, idempotency and retries",
     date: "2026-10-04",
+    updatedAt: "2026-12-08",
     summary:
-      "Verify the sender, process each event once, and send replies at a pace the provider accepts.",
+      "Verify the sender, handle duplicate deliveries safely, and send replies at a pace the provider accepts.",
+    references: [
+      { label: "Stripe webhook delivery and best practices", url: "https://docs.stripe.com/webhooks" },
+    ],
     tags: ["Node.js", "Webhooks", "Reliability"],
     content: [
       {
@@ -92,12 +109,16 @@ export const posts = [
       { type: "h2", text: "Make processing idempotent" },
       {
         type: "p",
-        text: "Providers retry when your server is slow or returns an error, so the same event can arrive more than once. Store each event id with a unique constraint and skip ids you have already handled. Acknowledge quickly with a 200 and do the heavy work after.",
+        text: "Providers can retry deliveries, so the same event may arrive more than once. After verifying the signature, durably save the event and its processing state before returning a success response. A background worker can then process pending events and retry failures. If saving the event fails, return a failure response so the provider can retry according to its delivery rules.",
       },
       {
         type: "code",
         lang: "sql",
-        text: "CREATE TABLE webhook_events (\n  event_id   text PRIMARY KEY,\n  received_at timestamptz NOT NULL DEFAULT now()\n);\n\n-- Returns no row when the event was already processed.\nINSERT INTO webhook_events (event_id) VALUES ($1)\n  ON CONFLICT DO NOTHING RETURNING event_id;",
+        text: "CREATE TABLE webhook_events (\n  event_id text PRIMARY KEY,\n  payload jsonb NOT NULL,\n  status text NOT NULL DEFAULT 'pending'\n    CHECK (status IN ('pending', 'processing', 'completed')),\n  received_at timestamptz NOT NULL DEFAULT now()\n);\n\n-- Save the verified payload before acknowledging delivery.\nINSERT INTO webhook_events (event_id, payload) VALUES ($1, $2)\n  ON CONFLICT (event_id) DO NOTHING;",
+      },
+      {
+        type: "p",
+        text: "The unique key prevents duplicate records, not duplicate effects. A duplicate delivery can be acknowledged once the original record is safely stored, even if it is still pending. Workers must claim jobs safely, recover abandoned processing, and mark them completed only after success. Make database changes transactional where possible and use provider-supported idempotency keys for external effects; a crash between an external action and recording completion can otherwise repeat that action. Event identifiers and retry behavior vary by provider.",
       },
       { type: "h2", text: "Pace and retry what you send" },
       {

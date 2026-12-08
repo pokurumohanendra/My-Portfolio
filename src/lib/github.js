@@ -10,13 +10,13 @@ export const githubUsername = () => {
 };
 
 /**
- * Public, non-fork, non-archived repositories, most recently updated first.
+ * Public, non-fork, non-archived repositories, ordered by recent pushes.
  * Uses the cached Netlify endpoint first and GitHub's public API as a fallback.
  */
 export async function fetchRepos(username, signal) {
   const sources = [
     "/.netlify/functions/github-repos",
-    `https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=100&sort=updated`,
+    `https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=100&sort=pushed`,
   ];
   let repos;
 
@@ -32,16 +32,38 @@ export async function fetchRepos(username, signal) {
   }
 
   if (!Array.isArray(repos)) throw new Error("GitHub activity is unavailable");
-  return repos
+  const ordered = repos
     .filter((r) => !r.fork && !r.archived)
-    .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
+    .sort((a, b) => (Date.parse(b.pushed_at) || 0) - (Date.parse(a.pushed_at) || 0));
+
+  // The Netlify function caches commit dates. Local development and other hosts
+  // use GitHub directly for the visible cards when that enrichment is absent.
+  const visible = await Promise.all(
+    ordered.slice(0, 6).map(async (repo) => {
+      if (Object.hasOwn(repo, "last_commit_at")) return repo;
+      try {
+        const url = `https://api.github.com/repos/${encodeURIComponent(username)}/${encodeURIComponent(repo.name)}/commits?per_page=1`;
+        const res = await fetch(url, { signal, headers: { Accept: "application/vnd.github+json" } });
+        if (!res.ok) return { ...repo, last_commit_at: null };
+        const commits = await res.json();
+        const date = commits[0]?.commit?.committer?.date;
+        return { ...repo, last_commit_at: date && Number.isFinite(Date.parse(date)) ? date : null };
+      } catch (error) {
+        if (signal?.aborted || (error instanceof Error && error.name === "AbortError")) throw error;
+        return { ...repo, last_commit_at: null };
+      }
+    }),
+  );
+  return [...visible, ...ordered.slice(6)];
 }
 
 const relativeFormat = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
 
 /** "3 days ago", "last month", ... */
 export function timeAgo(iso, now = Date.now()) {
-  const days = Math.round((new Date(iso).getTime() - now) / 86_400_000);
+  const elapsed = now - new Date(iso).getTime();
+  if (!Number.isFinite(elapsed)) return "date unavailable";
+  const days = -Math.floor(Math.max(0, elapsed) / 86_400_000);
   if (Math.abs(days) < 1) return "today";
   if (Math.abs(days) < 30) return relativeFormat.format(days, "day");
   if (Math.abs(days) < 365) return relativeFormat.format(Math.round(days / 30), "month");

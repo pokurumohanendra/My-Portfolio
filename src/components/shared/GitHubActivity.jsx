@@ -48,8 +48,8 @@ export default function GitHubActivity() {
             )}
           </p>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-3">
-            Live public work from GitHub, ordered by the latest repository update. Details and activity
-            refresh automatically every 30 minutes while this page is open.
+            Repositories with recent pushes; dates show the latest commit on each default branch.
+            GitHub data is cached and refreshes periodically.
           </p>
         </div>
         <ExternalLink href={siteConfig.social.github} className="link inline-flex items-center gap-2 text-sm">
@@ -77,9 +77,13 @@ export default function GitHubActivity() {
               </span>
               <span className="mt-4 flex items-center gap-3 text-xs text-ink-3">
                 {repo.language && <span className="tag">{repo.language}</span>}
-                <span title={new Date(repo.updated_at).toLocaleString()}>
-                  Updated {timeAgo(repo.updated_at)}
-                </span>
+                {repo.last_commit_at ? (
+                  <span title={new Date(repo.last_commit_at).toLocaleString()}>
+                    Last commit {timeAgo(repo.last_commit_at)}
+                  </span>
+                ) : (
+                  <span>Commit date unavailable</span>
+                )}
               </span>
             </ExternalLink>
           </li>

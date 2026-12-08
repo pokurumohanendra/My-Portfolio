@@ -36,18 +36,18 @@ export const timeline = [
   },
   {
     id: 5,
-    year: "2025",
-    title: "Explored Full Stack Development",
+    year: "Early 2025 – Mid 2025",
+    title: "Built My Full Stack Foundation",
     description:
-      "Expanded my skill set to the backend with Node.js, Express.js, REST APIs, MongoDB, and Supabase. Began building end-to-end full-stack applications with authentication and database integration, strengthening my ability to deliver complete solutions.",
-    tags: ["Node.js", "Express.js", "MongoDB", "Supabase", "REST APIs"],
+      "Expanded into backend development with Node.js, Express.js, REST APIs, MongoDB, PostgreSQL, and Supabase. By mid-2025, I had built a full-stack foundation through personal projects and end-to-end applications with authentication and database integration.",
+    tags: ["Node.js", "Express.js", "PostgreSQL", "Supabase", "REST APIs"],
   },
   {
     id: 6,
-    year: "Jul 2026 – Present",
-    title: "Intern to Full-Time Developer at NearEstate",
+    year: "Nov 2025 – Present",
+    title: "Full Stack Developer at NearEstate",
     description:
-      "Joined NearEstate as a Full Stack Developer Intern from July to October 2026, then transitioned to a full-time Full Stack Developer role in November 2026. Continue contributing to RealView360 and CRM.NearEstate across frontend, backend, PostgreSQL, security, integrations, and deployment.",
-    tags: ["Next.js", "Express.js", "PostgreSQL", "Production", "Career progression"],
+      "Joined NearEstate as a full-time Full Stack Developer and moved from learning projects into production engineering. Through RealView360 and CRM.NearEstate, I have gained hands-on experience across Next.js frontends, Express.js APIs, PostgreSQL, multi-tenant security, third-party integrations, troubleshooting, Docker, CI/CD, and production deployment.",
+    tags: ["Next.js", "Express.js", "PostgreSQL", "Production", "Professional Growth"],
   },
 ];

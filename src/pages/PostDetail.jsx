@@ -73,6 +73,9 @@ export default function PostDetail() {
           <p className="eyebrow mb-3">
             {formatPostDate(post.date)} · {readingMinutes(post)} min read
           </p>
+          {post.updatedAt && post.updatedAt !== post.date && (
+            <p className="text-sm text-ink-3 mb-3">Updated {formatPostDate(post.updatedAt)}</p>
+          )}
           <h1 className="text-4xl sm:text-5xl text-ink">{post.title}</h1>
           <p className="mt-5 text-xl text-ink-2 leading-relaxed">{post.summary}</p>
           <div className="mt-6 flex flex-wrap gap-2">
@@ -86,6 +89,21 @@ export default function PostDetail() {
           {post.content.map((block, i) => (
             <Block key={i} block={block} />
           ))}
+
+          {post.references?.length > 0 && (
+            <section className="mt-12 border-t border-line pt-6" aria-labelledby="post-references">
+              <h2 id="post-references" className="text-2xl text-ink">References</h2>
+              <ul className="mt-4 space-y-2">
+                {post.references.map((reference) => (
+                  <li key={reference.url}>
+                    <a href={reference.url} target="_blank" rel="noreferrer" className="link">
+                      {reference.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
 
         {posts.length > 1 && (

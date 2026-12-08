@@ -4,9 +4,9 @@ export const siteConfig = {
   displayName: "Pokuru Mohanendra",
   title: "Full Stack Developer",
   tagline:
-    "Building secure SaaS platforms, customer products, and operational tools with React, Next.js, Node.js, PostgreSQL, and AWS.",
+    "Building SaaS products and operational tools across Next.js, Express.js, PostgreSQL, integrations, and deployment.",
   careerDirection:
-    "Growing toward AI and Forward Deployed Engineering by combining full-stack delivery with customer-facing problem solving.",
+    "Interested in Forward Deployed Engineering and practical AI, with a focus on understanding user needs and delivering useful systems.",
   location: "Hyderabad, India",
   email: "mohanendra.pokuru@gmail.com",
   siteUrl: "https://pokuru-mohanendra.is-a.dev",

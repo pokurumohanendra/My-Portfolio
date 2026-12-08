@@ -8,12 +8,10 @@ import { projects } from "../src/data/projects.js";
 import { posts } from "../src/data/posts.js";
 
 const base = siteConfig.siteUrl.replace(/\/$/, "");
-const today = new Date().toISOString().slice(0, 10);
-
 const urls = [
-  { path: "/", lastmod: today, priority: "1.0" },
-  ...projects.map((p) => ({ path: `/projects/${p.id}`, lastmod: today, priority: "0.7" })),
-  ...posts.map((p) => ({ path: `/writing/${p.slug}`, lastmod: p.date, priority: "0.6" })),
+  { path: "/", priority: "1.0" },
+  ...projects.map((p) => ({ path: `/projects/${p.id}`, priority: "0.7" })),
+  ...posts.map((p) => ({ path: `/writing/${p.slug}`, lastmod: p.updatedAt || p.date, priority: "0.6" })),
 ];
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
@@ -21,7 +19,7 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 ${urls
   .map(
     (u) =>
-      `  <url>\n    <loc>${base}${u.path}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <priority>${u.priority}</priority>\n  </url>`,
+      `  <url>\n    <loc>${base}${u.path}</loc>${u.lastmod ? `\n    <lastmod>${u.lastmod}</lastmod>` : ""}\n    <priority>${u.priority}</priority>\n  </url>`,
   )
   .join("\n")}
 </urlset>

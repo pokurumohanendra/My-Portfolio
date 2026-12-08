@@ -57,6 +57,7 @@ export default function ProjectDetail() {
   const textSections = [
     { title: "Overview", content: project.description },
     { title: "Problem", content: project.problem },
+    { title: "Market opportunity", content: project.marketOpportunity },
     { title: "Solution", content: project.solution },
   ].filter((s) => s.content);
 
@@ -80,7 +81,7 @@ export default function ProjectDetail() {
         <header className="mt-8 max-w-3xl">
           <p className="eyebrow mb-3">
             <span className="eyebrow-accent">{project.type}</span> · {project.category} ·{" "}
-            {project.year}
+            {project.year}{project.status && ` · ${project.status}`}
           </p>
           <h1 className="text-4xl sm:text-6xl text-ink">{project.title}</h1>
           <p className="mt-5 text-xl text-ink-2 leading-relaxed">{project.shortDesc}</p>

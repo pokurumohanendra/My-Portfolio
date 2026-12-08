@@ -1,21 +1,43 @@
 const USERNAME = "pokurumohanendra";
-const GITHUB_API_URL = `https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=updated`;
+const GITHUB_API_URL = `https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=pushed`;
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8" };
+const SHOWN = 6;
+const GITHUB_HEADERS = {
+  Accept: "application/vnd.github+json",
+  "User-Agent": "pokuru-mohanendra-portfolio",
+};
+
+async function addLatestCommit(repo) {
+  try {
+    const url = `https://api.github.com/repos/${encodeURIComponent(USERNAME)}/${encodeURIComponent(repo.name)}/commits?per_page=1`;
+    const response = await fetch(url, { headers: GITHUB_HEADERS });
+    if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
+    const commits = await response.json();
+    const date = commits[0]?.commit?.committer?.date;
+    return { ...repo, last_commit_at: date && Number.isFinite(Date.parse(date)) ? date : null };
+  } catch {
+    return { ...repo, last_commit_at: null };
+  }
+}
 
 export default async () => {
   try {
     const response = await fetch(GITHUB_API_URL, {
-      headers: {
-        Accept: "application/vnd.github+json",
-        "User-Agent": "pokuru-mohanendra-portfolio",
-      },
+      headers: GITHUB_HEADERS,
     });
 
     if (!response.ok) {
       throw new Error(`GitHub returned ${response.status}`);
     }
 
-    return new Response(await response.text(), {
+    const repos = await response.json();
+    if (!Array.isArray(repos)) throw new Error("Invalid GitHub response");
+    const eligible = repos
+      .filter((repo) => !repo.fork && !repo.archived)
+      .sort((a, b) => (Date.parse(b.pushed_at) || 0) - (Date.parse(a.pushed_at) || 0));
+    const recent = await Promise.all(eligible.slice(0, SHOWN).map(addLatestCommit));
+
+    return new Response(JSON.stringify([...recent, ...eligible.slice(SHOWN)]), {
       headers: {
         ...JSON_HEADERS,
         "Cache-Control": "public, max-age=300",

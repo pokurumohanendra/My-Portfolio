@@ -60,7 +60,7 @@ const facts = [
   { label: "Currently", value: "Full Stack Developer, NearEstate" },
   { label: "Based in", value: siteConfig.location },
   { label: "Works with", value: "Next.js, React, Node.js, PostgreSQL, AWS" },
-  { label: "Career direction", value: "AI & Forward Deployed Engineering" },
+  { label: "Exploring", value: "Forward Deployed Engineering & AI" },
 ];
 
 export default function Hero() {
