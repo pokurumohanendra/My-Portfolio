@@ -338,6 +338,8 @@
     transition: transform 400ms ease;
   }
   .group:hover .thumb img { transform: scale(1.04); }
+  .thumb img.thumb-image-contain { object-fit: contain; object-position: center; }
+  .group:hover .thumb img.thumb-image-contain { transform: none; }
 
   /* COMMAND PALETTE */
   .palette-backdrop {

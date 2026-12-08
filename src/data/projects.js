@@ -3,6 +3,9 @@
 // type:       "Production" (shipped at work), "Freelance" (client work), or "Personal" (own projects)
 // category:   "fullstack" | "frontend" | "backend"
 // image:      optional screenshot in /public/projects (used as the thumbnail)
+// imageAlt:   optional description of the screenshot
+// imageFit:   optional "contain" to show a screenshot without cropping
+// imageWidth / imageHeight: optional intrinsic screenshot dimensions
 // demoNote:   optional one-line hint shown under the live-site button
 // github / repos: one repo URL, or a list of { label, url } for multi-repo projects
 // highlights: optional short facts shown on the detail page
@@ -117,6 +120,11 @@ export const projects = [
     techStack: ["React", "TypeScript", "Python", "Django REST Framework", "PostgreSQL", "FastAPI", "Docker Compose", "TanStack Query"],
     category: "fullstack",
     highlights: ["Five organization roles", "Transactional lead conversion", "Advisory AI, with user review"],
+    image: "/projects/leadzz-crm.webp",
+    imageAlt: "Leadzz CRM sign-in screen with an introduction to the sales workspace",
+    imageFit: "contain",
+    imageWidth: 1200,
+    imageHeight: 555,
     repos: [
       { label: "Repository (test branch)", url: "https://github.com/pokurumohanendra/Leadzz-CRM/tree/test" },
     ],

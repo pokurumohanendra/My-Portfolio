@@ -8,11 +8,12 @@ export default function ProjectThumb({ project, className = "" }) {
       {project.image ? (
         <img
           src={project.image}
-          alt={`${project.title} homepage preview`}
+          alt={project.imageAlt || `${project.title} homepage preview`}
+          className={project.imageFit === "contain" ? "thumb-image-contain" : undefined}
           loading="lazy"
           decoding="async"
-          width="1280"
-          height="800"
+          width={project.imageWidth || 1280}
+          height={project.imageHeight || 800}
         />
       ) : (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 text-center">
