@@ -122,9 +122,8 @@ export const projects = [
     highlights: ["Five organization roles", "Transactional lead conversion", "Advisory AI, with user review"],
     image: "/projects/leadzz-crm.webp",
     imageAlt: "Leadzz CRM sign-in screen with an introduction to the sales workspace",
-    imageFit: "contain",
-    imageWidth: 1200,
-    imageHeight: 555,
+    imageWidth: 1365,
+    imageHeight: 631,
     repos: [
       { label: "Repository (test branch)", url: "https://github.com/pokurumohanendra/Leadzz-CRM/tree/test" },
     ],
