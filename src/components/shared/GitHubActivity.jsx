@@ -3,6 +3,7 @@ import { FaGithub, FaStar } from "react-icons/fa";
 import ExternalLink from "../ui/ExternalLink";
 import Reveal from "./Reveal";
 import { siteConfig } from "../../config/site.config";
+import { githubDescription } from "../../data/githubDescriptions";
 import { fetchRepos, githubUsername, languageCounts, timeAgo } from "../../lib/github";
 
 const SHOWN = 6;
@@ -62,7 +63,7 @@ export default function GitHubActivity() {
           <li key={repo.id}>
             <ExternalLink
               href={repo.html_url}
-              className="card block h-full p-5 hover:border-ink-3 transition-colors"
+              className="card flex h-full flex-col p-5 hover:border-ink-3 transition-colors"
             >
               <span className="flex items-center justify-between gap-3">
                 <span className="font-mono text-sm text-ink break-all">{repo.name}</span>
@@ -72,10 +73,10 @@ export default function GitHubActivity() {
                   </span>
                 )}
               </span>
-              <span className="mt-2 block text-sm leading-relaxed text-ink-2 line-clamp-3">
-                {repo.description || "Open the repository to explore the source code and implementation details."}
+              <span className="mt-2 block text-sm leading-relaxed text-ink-2">
+                {githubDescription(repo)}
               </span>
-              <span className="mt-4 flex items-center gap-3 text-xs text-ink-3">
+              <span className="mt-auto flex items-center gap-3 pt-4 text-xs text-ink-3">
                 {repo.language && <span className="tag">{repo.language}</span>}
                 {repo.last_commit_at ? (
                   <span title={new Date(repo.last_commit_at).toLocaleString()}>
