@@ -135,6 +135,185 @@ export const posts = [
       },
     ],
   },
+
+  {
+    slug: "productionizing-django-react-on-one-ec2-instance",
+    title: "Productionizing Django, React and PostgreSQL on one EC2 instance",
+    date: "2026-12-11",
+    summary:
+      "How I turned a multi-service CRM into a low-cost production system with Docker Compose, Caddy, health checks and recoverable data.",
+    references: [
+      { label: "Docker Compose startup order", url: "https://docs.docker.com/compose/how-tos/startup-order/" },
+      { label: "Caddy automatic HTTPS", url: "https://caddyserver.com/docs/automatic-https" },
+    ],
+    tags: ["AWS", "Docker Compose", "Django", "Operations"],
+    content: [
+      {
+        type: "p",
+        text: "A small production application does not need a large cloud architecture on day one, but it still needs clear service boundaries, durable data, HTTPS, health checks and a recovery path. For Leadzz CRM I chose one AWS EC2 instance and kept the application portable with Docker Compose. The goal was not to imitate a large platform. It was to build the smallest deployment I could operate responsibly.",
+      },
+      { type: "h2", text: "Keep the services separate even when the server is shared" },
+      {
+        type: "p",
+        text: "The production stack runs the React frontend behind Nginx, a Django and Gunicorn API, PostgreSQL, a FastAPI AI service, background worker and scheduler processes, a backup service, and Caddy at the public edge. They share one machine but not one process. Each service has its own command, health check, environment and network role, which makes failures easier to identify and future migration easier than a monolithic server setup.",
+      },
+      {
+        type: "code",
+        lang: "yaml",
+        text: "services:\n  backend:\n    depends_on:\n      db:\n        condition: service_healthy\n    healthcheck:\n      test: [\"CMD\", \"curl\", \"-f\", \"http://localhost:8000/health/\"]\n\n  caddy:\n    depends_on:\n      backend:\n        condition: service_healthy\n      frontend:\n        condition: service_healthy",
+      },
+      {
+        type: "p",
+        text: "Container startup is not the same as application readiness. PostgreSQL may be running before it accepts connections, and a backend process may exist before migrations or health checks succeed. Compose health conditions make dependencies wait for readiness instead of relying on arbitrary sleep commands.",
+      },
+      { type: "h2", text: "Expose only one controlled edge" },
+      {
+        type: "p",
+        text: "Only ports 80 and 443 are public. Caddy obtains and renews TLS certificates, redirects HTTP to HTTPS, serves as the reverse proxy, and routes requests to the frontend or API. PostgreSQL, Django, FastAPI and worker services remain inside the Compose network. SSH is restricted separately to an administrator address rather than exposed as an application port.",
+      },
+      { type: "h2", text: "Treat data recovery as part of deployment" },
+      {
+        type: "p",
+        text: "A successful container rebuild means little if it replaces the database or loses uploaded data. PostgreSQL uses a named volume, deployment does not delete volumes, and a scheduled backup service writes timestamped dumps outside the database container. I documented the restore command and tested the workflow instead of treating backup creation as proof that recovery works.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Keep production secrets in a server-side environment file that is never generated from repository values.",
+          "Create a database backup before deployment changes the running stack.",
+          "Run migrations through the backend release process and fail the deployment if checks fail.",
+          "Verify the public HTTPS endpoint and internal health endpoints after containers restart.",
+          "Use swap as a safety margin on a small instance, not as a substitute for memory monitoring.",
+        ],
+      },
+      { type: "h2", text: "Low cost still needs operational boundaries" },
+      {
+        type: "p",
+        text: "A single instance is a deliberate cost and simplicity trade-off, not high availability. If the host fails, every service is unavailable until it is restored. That is acceptable for a showcase with limited traffic only when backups, recovery steps, health checks and spending alerts are in place. The architecture can later separate PostgreSQL, workers or the AI service without rewriting the application boundaries.",
+      },
+    ],
+  },
+
+  {
+    slug: "designing-advisory-ai-for-a-multi-tenant-crm",
+    title: "Designing advisory AI that cannot silently change CRM data",
+    date: "2026-12-11",
+    summary:
+      "A practical boundary for tenant-scoped AI context, structured output validation and user-approved actions.",
+    references: [
+      { label: "FastAPI response models", url: "https://fastapi.tiangolo.com/tutorial/response-model/" },
+      { label: "Pydantic models", url: "https://docs.pydantic.dev/latest/concepts/models/" },
+    ],
+    tags: ["FastAPI", "AI", "Multi-tenancy", "Security"],
+    content: [
+      {
+        type: "p",
+        text: "Adding an AI endpoint to a CRM is easy. Deciding what it is allowed to see and do is the real design problem. In Leadzz CRM, AI produces lead insights, customer summaries, deal recommendations and follow-up drafts, but it does not receive unrestricted database access and it cannot mutate CRM records. Django remains the authorization and data-selection boundary.",
+      },
+      { type: "h2", text: "Authorize before building the prompt" },
+      {
+        type: "p",
+        text: "The browser never sends an organization id and arbitrary customer context directly to the model provider. Django authenticates the user, verifies organization membership and role permissions, loads the allowed records, and constructs a bounded request for the internal AI service. This keeps tenant isolation in the same server-side layer that protects every other CRM endpoint.",
+      },
+      {
+        type: "code",
+        lang: "text",
+        text: "Browser request\n  -> Django authentication and organization checks\n  -> selected CRM fields only\n  -> internal FastAPI service\n  -> external model provider\n  -> validated structured response\n  -> user review in the CRM",
+      },
+      { type: "h2", text: "Send the minimum useful context" },
+      {
+        type: "p",
+        text: "More context is not automatically better. Each AI workflow has a typed request containing only the fields needed for that task. A follow-up draft may need the contact name, recent activity and deal stage; it does not need organization credentials, unrelated contacts or full database rows. Reducing context limits accidental disclosure, lowers token use and makes model behaviour easier to test.",
+      },
+      { type: "h2", text: "Validate output as untrusted input" },
+      {
+        type: "p",
+        text: "A model response is not trusted simply because the request succeeded. The FastAPI boundary asks for structured output, normalizes common formatting variations, and validates the result against Pydantic models. Missing fields, invalid enum values and malformed JSON become controlled errors rather than partially rendered recommendations.",
+      },
+      {
+        type: "code",
+        lang: "python",
+        text: "class DealRecommendation(BaseModel):\n    action: Literal[\"advance\", \"follow_up\", \"hold\"]\n    reasoning: str\n    confidence: float = Field(ge=0, le=1)\n\n# Invalid provider output is rejected before it reaches the CRM UI.\nresult = DealRecommendation.model_validate(provider_payload)",
+      },
+      { type: "h2", text: "Keep suggestions separate from mutations" },
+      {
+        type: "p",
+        text: "AI output appears as advice or a draft. The user can review it, edit it, ignore it, or take a normal CRM action through an authorized API endpoint. The AI service has no database credentials and no generic tool that can update leads or deals. This separation prevents a convincing but incorrect response from becoming an automatic business action.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Authenticate and authorize in Django before any AI request is assembled.",
+          "Use a private service key between Django and FastAPI.",
+          "Apply timeouts, retry only transient provider failures, and rate-limit expensive endpoints.",
+          "Log request identifiers and outcomes without recording secrets or unnecessary customer content.",
+          "Test valid responses, malformed JSON, provider timeouts and cross-tenant access attempts.",
+        ],
+      },
+      {
+        type: "p",
+        text: "This design does not make model output infallible. It makes failure contained: the wrong suggestion can be rejected by validation or by the user, while the CRM's authorization and data integrity rules remain outside the model's control.",
+      },
+    ],
+  },
+
+  {
+    slug: "guarded-cicd-with-a-self-hosted-aws-runner",
+    title: "Guarded CI/CD with a self-hosted AWS runner",
+    date: "2026-12-11",
+    summary:
+      "How I verify frontend, backend, AI and migrations before allowing one reviewed main commit to reach production.",
+    references: [
+      { label: "GitHub Actions workflow syntax", url: "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax" },
+      { label: "GitHub self-hosted runners", url: "https://docs.github.com/en/actions/concepts/runners/self-hosted-runners" },
+    ],
+    tags: ["GitHub Actions", "CI/CD", "AWS", "Security"],
+    content: [
+      {
+        type: "p",
+        text: "A deployment pipeline should prove which commit it is releasing and stop when any required check fails. For Leadzz CRM, task work moves through test and dev before an intended commit is promoted to main. The production job runs only for main and uses a labeled self-hosted runner on the AWS instance.",
+      },
+      { type: "h2", text: "Verify services independently before deployment" },
+      {
+        type: "p",
+        text: "The workflow separates frontend, backend and AI checks so failures are easy to locate. The frontend job installs locked dependencies, lints, runs Vitest and builds the production bundle. The backend job runs Django system checks, refuses uncommitted model changes with a dry migration check, and executes the regression suite against PostgreSQL. The AI job installs its smaller dependency set and runs pytest.",
+      },
+      {
+        type: "code",
+        lang: "yaml",
+        text: "deploy:\n  needs: [frontend, backend, ai]\n  if: github.ref == 'refs/heads/main'\n  runs-on: [self-hosted, leadzzcrm-production]\n  steps:\n    - uses: actions/checkout@v4\n    - name: Deploy verified main commit\n      run: ./infrastructure/deploy_ci.sh",
+      },
+      { type: "h2", text: "Deploy the checked-out commit, not an unrelated server state" },
+      {
+        type: "p",
+        text: "The runner receives the exact commit that passed the workflow. The deployment script verifies the checkout, updates the controlled application directory, creates a pre-deployment database backup, rebuilds changed services, starts the Compose stack, and checks application health. This avoids a manual server pull accidentally deploying local edits or a different branch.",
+      },
+      { type: "h2", text: "Keep environment values outside GitHub" },
+      {
+        type: "p",
+        text: "Production configuration stays in a server-owned environment file. Deployments update versioned application code but do not overwrite database passwords, OAuth credentials, email secrets or provider keys. Repository secrets are useful when a workflow must contact an external service, but a runner already operating on the production host does not need every application secret copied into workflow configuration.",
+      },
+      { type: "h2", text: "Treat the runner as production infrastructure" },
+      {
+        type: "p",
+        text: "A self-hosted runner is not an isolated disposable machine. Workflow code can execute commands on the host, so repository access, workflow changes and runner labels are part of the production security boundary. I restrict deployment to the private repository's reviewed main branch and avoid running untrusted pull-request code on the production runner.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Use a dedicated runner label so ordinary jobs cannot land on the production host.",
+          "Give the runner user only the filesystem and Docker access the deployment requires.",
+          "Serialize production deployments so two releases cannot modify the same stack concurrently.",
+          "Fail on migration, build, container health or public HTTPS verification errors.",
+          "Keep a recoverable database backup and a known previous commit for rollback decisions.",
+        ],
+      },
+      {
+        type: "p",
+        text: "The result is intentionally conservative: a push to main is not automatically trusted. It is a request to verify one commit and deploy it only after every required service check succeeds.",
+      },
+    ],
+  },
 ];
 
 /** Whole minutes to read, at roughly 200 words per minute. */
