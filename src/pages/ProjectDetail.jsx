@@ -184,7 +184,7 @@ export default function ProjectDetail() {
           <Link to="/#projects" className="link text-sm">
             Back to all projects
           </Link>
-          <Link to={`/projects/${next.id}`} className="text-right group">
+          <Link to={`/projects/${next.id}/`} className="text-right group">
             <span className="eyebrow block">Next project</span>
             <span className="font-serif text-xl text-ink group-hover:text-accent transition-colors">
               {next.title} →

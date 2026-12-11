@@ -40,8 +40,8 @@ function schema(html) {
 }
 
 const pages = [
-  ...projects.map((project) => ({ path: `/projects/${project.id}`, title: project.title, description: project.shortDesc })),
-  ...posts.map((post) => ({ path: `/writing/${post.slug}`, title: post.title, description: post.summary })),
+  ...projects.map((project) => ({ path: `/projects/${project.id}/`, title: project.title, description: project.shortDesc })),
+  ...posts.map((post) => ({ path: `/writing/${post.slug}/`, title: post.title, description: post.summary })),
 ];
 
 test("sitemap and robots reference exactly the configured public routes", () => {

@@ -53,6 +53,6 @@ for (const page of pages) {
   if (!/^[a-z0-9-]+$/.test(page.slug)) throw new Error(`Invalid page slug: ${page.slug}`);
   const directory = resolve(dist, page.section, page.slug);
   mkdirSync(directory, { recursive: true });
-  writeFileSync(resolve(directory, "index.html"), renderPage(`/${page.section}/${page.slug}`, page.title, page.description));
+  writeFileSync(resolve(directory, "index.html"), renderPage(`/${page.section}/${page.slug}/`, page.title, page.description));
 }
 console.log(`Wrote metadata for ${pages.length} project and writing pages`);

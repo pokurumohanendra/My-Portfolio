@@ -15,7 +15,7 @@ const FILTERS = ["All", "Production", "Freelance", "Personal"];
 const MAX_TAGS = 5;
 
 function ProjectRow({ project }) {
-  const detailsPath = `/projects/${project.id}`;
+  const detailsPath = `/projects/${project.id}/`;
   const repositories = repoLinks(project);
   const demos = demoLinks(project);
 
@@ -89,7 +89,7 @@ function ProjectArchive({ items }) {
       {items.map((project) => (
         <li key={project.id} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-line py-4">
           <div>
-            <Link to={`/projects/${project.id}`} className="font-medium text-ink hover:text-accent">
+            <Link to={`/projects/${project.id}/`} className="font-medium text-ink hover:text-accent">
               {project.title}
             </Link>
             <p className="mt-1 text-sm text-ink-2">{project.shortDesc}</p>

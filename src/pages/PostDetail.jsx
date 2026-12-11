@@ -111,7 +111,7 @@ export default function PostDetail() {
             <Link to="/#writing" className="link text-sm">
               Back to all writing
             </Link>
-            <Link to={`/writing/${next.slug}`} className="text-right group">
+            <Link to={`/writing/${next.slug}/`} className="text-right group">
               <span className="eyebrow block">Next post</span>
               <span className="font-serif text-xl text-ink group-hover:text-accent transition-colors">
                 {next.title} →

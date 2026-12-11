@@ -8,7 +8,8 @@ export default function Seo({ title, description, noindex = false }) {
   const { pathname } = useLocation();
   const fullTitle = title ? `${title} | ${siteConfig.displayName}` : siteConfig.seo.title;
   const text = description || siteConfig.seo.description;
-  const url = siteConfig.siteUrl.replace(/\/$/, "") + (pathname === "/" ? "/" : pathname);
+  const canonicalPath = pathname === "/" ? "/" : `${pathname.replace(/\/+$/, "")}/`;
+  const url = siteConfig.siteUrl.replace(/\/$/, "") + canonicalPath;
   const image = siteConfig.siteUrl.replace(/\/$/, "") + siteConfig.seo.image;
 
   useEffect(() => {

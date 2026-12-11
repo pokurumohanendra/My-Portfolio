@@ -24,7 +24,7 @@ export default function Writing() {
             }
           >
             <h3 className="text-2xl text-ink">
-              <Link to={`/writing/${post.slug}`} className="hover:text-accent transition-colors">
+              <Link to={`/writing/${post.slug}/`} className="hover:text-accent transition-colors">
                 {post.title}
               </Link>
             </h3>
@@ -33,7 +33,7 @@ export default function Writing() {
               {post.tags.map((t) => (
                 <Badge key={t}>{t}</Badge>
               ))}
-              <Link to={`/writing/${post.slug}`} className="link text-sm ml-2">
+              <Link to={`/writing/${post.slug}/`} className="link text-sm ml-2">
                 Read →
               </Link>
             </div>

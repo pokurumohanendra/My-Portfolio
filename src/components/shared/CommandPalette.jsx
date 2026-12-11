@@ -76,14 +76,14 @@ export default function CommandPalette() {
         label: p.title,
         hint: p.type,
         keywords: p.techStack.join(" "),
-        run: run(() => navigate(`/projects/${p.id}`)),
+        run: run(() => navigate(`/projects/${p.id}/`)),
       })),
       ...posts.map((p) => ({
         group: "Writing",
         label: p.title,
         hint: "Post",
         keywords: p.tags.join(" "),
-        run: run(() => navigate(`/writing/${p.slug}`)),
+        run: run(() => navigate(`/writing/${p.slug}/`)),
       })),
       {
         group: "Actions",

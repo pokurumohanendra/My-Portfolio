@@ -5,87 +5,87 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://pokuru-mohanendra.is-a.dev/projects/realview360</loc>
+    <loc>https://pokuru-mohanendra.is-a.dev/projects/realview360/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pokuru-mohanendra.is-a.dev/projects/crm-nearestate</loc>
+    <loc>https://pokuru-mohanendra.is-a.dev/projects/crm-nearestate/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pokuru-mohanendra.is-a.dev/projects/leadzz-crm</loc>
+    <loc>https://pokuru-mohanendra.is-a.dev/projects/leadzz-crm/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pokuru-mohanendra.is-a.dev/projects/guru-real-estate</loc>
+    <loc>https://pokuru-mohanendra.is-a.dev/projects/guru-real-estate/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pokuru-mohanendra.is-a.dev/projects/classroom-management</loc>
+    <loc>https://pokuru-mohanendra.is-a.dev/projects/classroom-management/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pokuru-mohanendra.is-a.dev/projects/the-wild-oasis</loc>
+    <loc>https://pokuru-mohanendra.is-a.dev/projects/the-wild-oasis/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pokuru-mohanendra.is-a.dev/projects/usepopcorn</loc>
+    <loc>https://pokuru-mohanendra.is-a.dev/projects/usepopcorn/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pokuru-mohanendra.is-a.dev/projects/classy-weather</loc>
+    <loc>https://pokuru-mohanendra.is-a.dev/projects/classy-weather/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pokuru-mohanendra.is-a.dev/projects/the-atomic-blog</loc>
+    <loc>https://pokuru-mohanendra.is-a.dev/projects/the-atomic-blog/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pokuru-mohanendra.is-a.dev/projects/enjoy-your-trip</loc>
+    <loc>https://pokuru-mohanendra.is-a.dev/projects/enjoy-your-trip/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pokuru-mohanendra.is-a.dev/projects/favorite-movies</loc>
+    <loc>https://pokuru-mohanendra.is-a.dev/projects/favorite-movies/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pokuru-mohanendra.is-a.dev/projects/monster-killer</loc>
+    <loc>https://pokuru-mohanendra.is-a.dev/projects/monster-killer/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pokuru-mohanendra.is-a.dev/projects/omnifood</loc>
+    <loc>https://pokuru-mohanendra.is-a.dev/projects/omnifood/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pokuru-mohanendra.is-a.dev/projects/lisbon-chair-shop</loc>
+    <loc>https://pokuru-mohanendra.is-a.dev/projects/lisbon-chair-shop/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pokuru-mohanendra.is-a.dev/projects/the-code-magazine</loc>
+    <loc>https://pokuru-mohanendra.is-a.dev/projects/the-code-magazine/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pokuru-mohanendra.is-a.dev/writing/migrating-ne-2-to-ne-3-without-losing-production-data</loc>
+    <loc>https://pokuru-mohanendra.is-a.dev/writing/migrating-ne-2-to-ne-3-without-losing-production-data/</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://pokuru-mohanendra.is-a.dev/writing/tenant-isolation-in-a-shared-postgres-schema</loc>
+    <loc>https://pokuru-mohanendra.is-a.dev/writing/tenant-isolation-in-a-shared-postgres-schema/</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://pokuru-mohanendra.is-a.dev/writing/handling-webhooks-safely</loc>
+    <loc>https://pokuru-mohanendra.is-a.dev/writing/handling-webhooks-safely/</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://pokuru-mohanendra.is-a.dev/writing/designing-advisory-ai-for-a-multi-tenant-crm</loc>
+    <loc>https://pokuru-mohanendra.is-a.dev/writing/designing-advisory-ai-for-a-multi-tenant-crm/</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://pokuru-mohanendra.is-a.dev/writing/productionizing-django-react-on-one-ec2-instance</loc>
+    <loc>https://pokuru-mohanendra.is-a.dev/writing/productionizing-django-react-on-one-ec2-instance/</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://pokuru-mohanendra.is-a.dev/writing/guarded-cicd-with-a-self-hosted-aws-runner</loc>
+    <loc>https://pokuru-mohanendra.is-a.dev/writing/guarded-cicd-with-a-self-hosted-aws-runner/</loc>
     <priority>0.6</priority>
   </url>
 </urlset>

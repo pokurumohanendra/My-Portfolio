@@ -10,8 +10,8 @@ import { posts } from "../src/data/posts.js";
 const base = siteConfig.siteUrl.replace(/\/$/, "");
 const urls = [
   { path: "/", priority: "1.0" },
-  ...projects.map((p) => ({ path: `/projects/${p.id}`, priority: "0.7" })),
-  ...posts.map((p) => ({ path: `/writing/${p.slug}`, priority: "0.6" })),
+  ...projects.map((p) => ({ path: `/projects/${p.id}/`, priority: "0.7" })),
+  ...posts.map((p) => ({ path: `/writing/${p.slug}/`, priority: "0.6" })),
 ];
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
