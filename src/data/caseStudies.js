@@ -13,11 +13,17 @@ export const caseStudies = {
       stages: [
         {
           title: "Browser",
-          nodes: [{ name: "React + TypeScript", note: "CRM workflows, analytics, and AI suggestions" }],
+          nodes: [{ name: "React + TypeScript SPA", note: "CRM workflows, analytics, and AI suggestions" }],
         },
         {
-          title: "Django REST API",
+          title: "HTTPS edge",
+          nodes: [{ name: "Caddy", note: "TLS termination and routing to frontend and API services" }],
+        },
+        {
+          title: "Application services",
           nodes: [
+            { name: "Nginx", note: "Serves the production React application" },
+            { name: "Django REST API", note: "Organization access, validation, and CRM mutations" },
             { name: "Organization and role checks", note: "Tenant-scoped access and CRM mutations" },
             { name: "Transactional workflows", note: "Lead conversion and stage history" },
           ],
@@ -36,7 +42,7 @@ export const caseStudies = {
         },
       ],
       caption:
-        "Django accesses PostgreSQL and the AI service through separate paths. The AI service uses an external provider; deployment is still being prepared.",
+        "Docker Compose runs the edge, application, data, worker, scheduler, backup, and AI services on AWS EC2. GitHub Actions verifies each service before the reviewed main commit is deployed by a self-hosted runner.",
     },
     decisions: [
       {
@@ -55,9 +61,9 @@ export const caseStudies = {
           "The API prepares selected tenant-scoped context for the internal AI service and validates structured results. Suggestions and drafts are advisory rather than automatic changes to CRM records.",
       },
       {
-        title: "Prepare for operations before public deployment",
+        title: "Automate a guarded production release",
         detail:
-          "The project includes health checks, audit logs, throttling, tests, and documented backup and recovery procedures. Hosting, production monitoring, and security decisions remain to be completed.",
+          "Branch-gated GitHub Actions checks the frontend, backend, AI service, and pending migrations before a self-hosted AWS runner deploys the verified main commit. Docker health checks, HTTPS through Caddy, scheduled backups, and documented recovery procedures support day-to-day operation.",
       },
     ],
   },
