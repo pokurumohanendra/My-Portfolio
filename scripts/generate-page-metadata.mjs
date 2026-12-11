@@ -5,6 +5,7 @@ import { resolve } from "node:path";
 import { siteConfig } from "../src/config/site.config.js";
 import { projects } from "../src/data/projects.js";
 import { posts } from "../src/data/posts.js";
+import { schemaForPath } from "../src/lib/profileSchema.js";
 
 const dist = resolve("dist");
 const shell = readFileSync(resolve(dist, "index.html"), "utf8");
@@ -23,6 +24,12 @@ function renderPage(path, title, description) {
   const text = escapeHtml(description);
   const url = escapeHtml(`${base}${path}`);
   let html = replaceRequired(shell, /<title>[^<]*<\/title>/i, `<title>${fullTitle}</title>`);
+  const schemaPattern = /(<script\b(?=[^>]*\bid="profile-page-schema")(?=[^>]*\btype="application\/ld\+json")[^>]*>)([\s\S]*?)(<\/script>)/i;
+  const schemaMatch = html.match(schemaPattern);
+  if (!schemaMatch) throw new Error("Missing profile structured data");
+  const schema = schemaForPath(JSON.parse(schemaMatch[2]), path, base);
+  const json = JSON.stringify(schema).replace(/</g, "\\u003c");
+  html = replaceRequired(html, schemaPattern, `${schemaMatch[1]}${json}${schemaMatch[3]}`);
   const tags = [
     [/<meta\b(?=[^>]*\bname="description")[^>]*>/i, `<meta name="description" content="${text}" />`],
     [/<link\b(?=[^>]*\brel="canonical")[^>]*>/i, `<link rel="canonical" href="${url}" />`],

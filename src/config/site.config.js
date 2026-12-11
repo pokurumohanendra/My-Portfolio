@@ -27,7 +27,7 @@ export const siteConfig = {
   seo: {
     title: "Pokuru Mohanendra | Full Stack Developer",
     description:
-      "Portfolio of a Full Stack Developer specializing in React, Next.js, Node.js, Express, and PostgreSQL, with production experience building real-estate SaaS applications.",
+      "Pokuru Mohanendra is a Full Stack Developer at NearEstate, building real-estate SaaS with React, Next.js, Node.js, Express, and PostgreSQL.",
     image: "/og-image-v2.jpg",
   },
 };

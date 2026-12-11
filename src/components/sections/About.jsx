@@ -43,6 +43,21 @@ export default function About() {
     >
       <div className="grid gap-14 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
         <Reveal className="space-y-5 prose-body text-lg">
+          <div className="flex items-center gap-5 sm:gap-6">
+            <img
+              src="/profile/pokuru-mohanendra.webp"
+              alt={`${siteConfig.displayName}, ${siteConfig.title}`}
+              width="800"
+              height="800"
+              loading="lazy"
+              decoding="async"
+              className="h-24 w-24 shrink-0 rounded-xl border border-line object-cover sm:h-32 sm:w-32"
+            />
+            <div>
+              <p className="font-serif text-2xl text-ink sm:text-3xl">{siteConfig.displayName}</p>
+              <p className="mt-1 text-sm text-ink-2">{siteConfig.title} · {siteConfig.location}</p>
+            </div>
+          </div>
           <p>
             I'm a full stack developer with production experience building real-estate SaaS
             applications. After building my full-stack foundation through personal projects, I

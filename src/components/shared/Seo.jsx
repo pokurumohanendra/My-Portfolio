@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { siteConfig } from "../../config/site.config";
+import { schemaForPath } from "../../lib/profileSchema.js";
 
 /** Seo: per-page title, description and canonical URL (defaults come from site.config). */
 export default function Seo({ title, description, noindex = false }) {
@@ -11,6 +12,11 @@ export default function Seo({ title, description, noindex = false }) {
   const image = siteConfig.siteUrl.replace(/\/$/, "") + siteConfig.seo.image;
 
   useEffect(() => {
+    const schemaScript = document.getElementById("profile-page-schema");
+    if (schemaScript) {
+      const schema = JSON.parse(schemaScript.textContent);
+      schemaScript.textContent = JSON.stringify(schemaForPath(schema, pathname, siteConfig.siteUrl));
+    }
     document.title = fullTitle;
     const setContent = (selector, content) => {
       document.head.querySelector(selector)?.setAttribute("content", content);
@@ -25,7 +31,7 @@ export default function Seo({ title, description, noindex = false }) {
     setContent('meta[name="twitter:title"]', fullTitle);
     setContent('meta[name="twitter:description"]', text);
     setContent('meta[name="twitter:image"]', image);
-  }, [fullTitle, text, url, image, noindex]);
+  }, [fullTitle, text, url, image, noindex, pathname]);
 
   return null;
 }
