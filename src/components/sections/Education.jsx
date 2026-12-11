@@ -15,10 +15,16 @@ export default function Education() {
       subtitle="The academic foundation behind the engineering."
     >
       {ordered.map((item) => (
-        <RowItem key={item.id} meta={<p className="font-mono text-sm text-ink-2">{item.year}</p>}>
+        <RowItem
+          key={item.id}
+          meta={
+            <div className="flex min-h-full flex-col items-center justify-center gap-2 text-center">
+              <InstitutionMark logo={item.logo} mark={item.mark} name={item.institution} large />
+              <p className="font-mono text-sm text-ink-2">{item.year}</p>
+            </div>
+          }
+        >
           <div className="group flex gap-4">
-            <InstitutionMark logo={item.logo} mark={item.mark} name={item.institution} />
-
             <div className="min-w-0">
               <h3 className="text-xl text-ink">{item.degree}</h3>
               <p className="mt-1 text-ink-2">{item.institution}</p>

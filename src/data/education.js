@@ -4,10 +4,10 @@
 export const education = [
   {
     id: 1,
-    logo: null,
+    logo: "/logos/bseap-andhra-pradesh.jpg",
     mark: "BSEAP",
     degree: "High School, General Academics",
-    institution: "The Board of Secondary Education, Andhra Pradesh (BSEAP)",
+    institution: "Zilla Parishad High School (ZPHS), Vinjamur, Andhra Pradesh",
     location: "Andhra Pradesh, India",
     year: "Jun 2019 – May 2020",
     grade: "560 / 600",
@@ -29,7 +29,10 @@ export const education = [
     grade: "75.15% (First Class with Distinction)",
     description:
       "Graduated with 75.15% (First Class with Distinction) in Electronics and Communications Engineering. Completed an industrial internship at Mando Automotive India (Chennai), gaining real-world exposure to production workflows, quality standards, and technical engineering environments.",
-    achievements: ["Industrial internship at Mando Automotive India, Chennai"],
+    achievements: [
+      "Industrial internship at Mando Automotive India, Chennai (June 2022 – January 2023)",
+      "Received a Best Performer appreciation for contributions during the internship",
+    ],
   },
   {
     id: 3,
@@ -38,13 +41,14 @@ export const education = [
     degree: "Bachelor of Technology, Electronics and Communication Engineering",
     institution: "Annamacharya Institute of Technology & Sciences, Tirupati",
     location: "Tirupati, Andhra Pradesh, India",
-    year: "Aug 2023 – Jun 2026",
+    year: "Aug 2023 – Apr 2026",
     grade: "7.4 CGPA",
     description:
       "Graduated with a B.Tech in Electronics and Communication Engineering (ECE) with a 7.4 CGPA.",
     achievements: [
       "Active member of Students' Nation (NGO): organized and led community welfare initiatives",
       "Coordinated 2 major Blood Donation Camps (2024 & 2025)",
+      "Secured first place in the Coding Challenge at Trishna2K25",
     ],
   },
 ];
