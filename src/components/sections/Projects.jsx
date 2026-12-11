@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef } from "react";
+import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { FaExternalLinkAlt } from "react-icons/fa";
 import Section from "../ui/Section";
@@ -19,7 +20,11 @@ function ProjectRow({ project }) {
   const demos = demoLinks(project);
 
   return (
-    <li className="group border-b border-line">
+    <motion.li
+      className="group border-b border-line"
+      whileHover={{ y: -3 }}
+      transition={{ duration: 0.2, ease: "easeOut" }}
+    >
       <div className="grid items-start gap-x-8 gap-y-5 py-7 md:grid-cols-[14rem_minmax(0,1fr)]">
         <Link to={detailsPath} tabIndex={-1} aria-hidden="true" className="block">
           <ProjectThumb project={project} />
@@ -64,7 +69,7 @@ function ProjectRow({ project }) {
           </div>
         </div>
       </div>
-    </li>
+    </motion.li>
   );
 }
 

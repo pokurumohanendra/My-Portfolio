@@ -65,28 +65,27 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://pokuru-mohanendra.is-a.dev/writing/migrating-ne-2-to-ne-3-without-losing-production-data</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://pokuru-mohanendra.is-a.dev/writing/tenant-isolation-in-a-shared-postgres-schema</loc>
-    <lastmod>2026-12-08</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pokuru-mohanendra.is-a.dev/writing/handling-webhooks-safely</loc>
-    <lastmod>2026-12-08</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://pokuru-mohanendra.is-a.dev/writing/productionizing-django-react-on-one-ec2-instance</loc>
-    <lastmod>2026-12-11</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pokuru-mohanendra.is-a.dev/writing/designing-advisory-ai-for-a-multi-tenant-crm</loc>
-    <lastmod>2026-12-11</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pokuru-mohanendra.is-a.dev/writing/productionizing-django-react-on-one-ec2-instance</loc>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pokuru-mohanendra.is-a.dev/writing/guarded-cicd-with-a-self-hosted-aws-runner</loc>
-    <lastmod>2026-12-11</lastmod>
     <priority>0.6</priority>
   </url>
 </urlset>

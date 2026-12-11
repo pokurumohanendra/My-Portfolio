@@ -1,19 +1,18 @@
 // WRITING — short technical posts. Add a new object to publish a post.
 //
 // slug:    used in the URL (/writing/<slug>)
-// date:    ISO date (YYYY-MM-DD)
+// published: display-only month and year
 // content: an array of blocks:
 //   { type: "p", text }            paragraph
 //   { type: "h2", text }           heading
 //   { type: "ul", items: [...] }   bullet list
 //   { type: "code", lang, text }   code sample
 
-export const posts = [
+const postEntries = [
   {
     slug: "tenant-isolation-in-a-shared-postgres-schema",
     title: "Keeping tenants apart in a shared PostgreSQL schema",
-    date: "2026-10-04",
-    updatedAt: "2026-12-08",
+    published: "May 2026",
     summary:
       "Practical layers for protecting tenant data when a single-tenant app becomes multi-tenant SaaS.",
     references: [
@@ -83,8 +82,7 @@ export const posts = [
   {
     slug: "handling-webhooks-safely",
     title: "Handling webhooks safely: signatures, idempotency and retries",
-    date: "2026-10-04",
-    updatedAt: "2026-12-08",
+    published: "July 2026",
     summary:
       "Verify the sender, handle duplicate deliveries safely, and send replies at a pace the provider accepts.",
     references: [
@@ -137,9 +135,82 @@ export const posts = [
   },
 
   {
+    slug: "migrating-ne-2-to-ne-3-without-losing-production-data",
+    title: "Modernizing NearEstate: migrating NE 2.0 to NE 3.0 while preserving production data",
+    published: "March 2026",
+    summary:
+      "How I contributed to the NearEstate platform rebuild by modernizing the application stack while preserving existing customer data and production workflows.",
+    references: [
+      { label: "Next.js 16 upgrade guide", url: "https://nextjs.org/docs/app/guides/upgrading/version-16" },
+      { label: "PostgreSQL data constraints", url: "https://www.postgresql.org/docs/current/ddl-constraints.html" },
+    ],
+    tags: ["Data Migration", "Next.js 16", "React 19", "PostgreSQL"],
+    content: [
+      {
+        type: "p",
+        text: "Rebuilding a production platform is not the same as starting a new application. NearEstate 3.0 (NE 3.0) could adopt a modern frontend and cleaner backend structure, but it still had to preserve the business data and workflows created in NE 2.0. I contributed across that transition, helping connect the new application model to existing property, account, lead, billing and subscription data instead of treating the upgrade as a blank-slate rewrite.",
+      },
+      { type: "h2", text: "Treat existing data as an API contract" },
+      {
+        type: "p",
+        text: "The old database contains assumptions that may not appear in a feature specification: nullable fields used by earlier screens, status values created by older workflows, duplicated records and relationships that are valid only because the previous application understood them. Before moving data, the first task is to compare the old schema, the new schema and the code paths that read or write each important entity.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Inventory source tables, relationships, identifiers and production record counts.",
+          "Define an explicit source-to-target mapping for renamed, split or combined fields.",
+          "Decide how legacy nulls, obsolete enum values and duplicate records will be handled.",
+          "Preserve stable identifiers where integrations or relationships depend on them.",
+          "Record every transformation so the migration can be reviewed and repeated.",
+        ],
+      },
+      { type: "h2", text: "Separate stack modernization from data transformation" },
+      {
+        type: "p",
+        text: "NE 3.0 modernized the customer experience with Next.js 16, React 19 and Redux Toolkit while backend workflows used a layered Express.js structure over PostgreSQL. Those application changes and the data migration affected each other, but they were easier to reason about as separate concerns. The application defined the target contract; migration code translated legacy records into that contract; validation proved that the result was usable.",
+      },
+      {
+        type: "p",
+        text: "Upgrading framework versions also required checking runtime requirements, rendering behaviour, routing conventions, third-party packages and production builds. A successful dependency installation was only the beginning. Search-visible property pages still needed correct server rendering, while interactive search and 360-degree tours had to keep their client-side behaviour.",
+      },
+      { type: "h2", text: "Make the migration repeatable" },
+      {
+        type: "p",
+        text: "A one-off collection of manual database edits is difficult to review and almost impossible to rehearse safely. A better migration can run against a controlled copy of production data, produce the same result when restarted, and report which records were migrated, skipped or rejected. Transformations should be deterministic, and writes that must succeed together should be protected by transactions.",
+      },
+      {
+        type: "code",
+        lang: "text",
+        text: "extract legacy records\n  -> normalize known formats\n  -> map source fields to the NE 3.0 model\n  -> validate required relationships\n  -> write within controlled transactions\n  -> compare counts and business invariants\n  -> generate an exception report",
+      },
+      { type: "h2", text: "Validate meaning, not only row counts" },
+      {
+        type: "p",
+        text: "Matching totals are useful, but they do not prove that the application will behave correctly. Validation also needs business invariants: properties still belong to the correct account, media points to the expected listing, leads retain their ownership and status, and billing or subscription records remain associated with the right customer. I used the rebuilt workflows as another validation layer by exercising search, authentication, property details and operational screens against migrated data.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Compare source and target counts by entity and meaningful status groups.",
+          "Check foreign-key relationships and look for orphaned target records.",
+          "Sample important records and compare them field by field.",
+          "Run application-level tests against migrated data, not only an empty database.",
+          "Keep backups and a rollback decision point before changing production traffic.",
+        ],
+      },
+      { type: "h2", text: "The main lesson" },
+      {
+        type: "p",
+        text: "The riskiest part of a platform upgrade is rarely the newest framework feature. It is the boundary between old production assumptions and the new system's rules. NE 3.0 reinforced for me that modernization succeeds when data mapping, application compatibility, verification and recovery are designed together—not when the new interface merely looks complete.",
+      },
+    ],
+  },
+
+  {
     slug: "productionizing-django-react-on-one-ec2-instance",
     title: "Productionizing Django, React and PostgreSQL on one EC2 instance",
-    date: "2026-12-11",
+    published: "October 2026",
     summary:
       "How I turned a multi-service CRM into a low-cost production system with Docker Compose, Caddy, health checks and recoverable data.",
     references: [
@@ -197,7 +268,7 @@ export const posts = [
   {
     slug: "designing-advisory-ai-for-a-multi-tenant-crm",
     title: "Designing advisory AI that cannot silently change CRM data",
-    date: "2026-12-11",
+    published: "August 2026",
     summary:
       "A practical boundary for tenant-scoped AI context, structured output validation and user-approved actions.",
     references: [
@@ -260,7 +331,7 @@ export const posts = [
   {
     slug: "guarded-cicd-with-a-self-hosted-aws-runner",
     title: "Guarded CI/CD with a self-hosted AWS runner",
-    date: "2026-12-11",
+    published: "December 2026",
     summary:
       "How I verify frontend, backend, AI and migrations before allowing one reviewed main commit to reach production.",
     references: [
@@ -316,6 +387,18 @@ export const posts = [
   },
 ];
 
+const publicationOrder = [
+  "March 2026",
+  "May 2026",
+  "July 2026",
+  "August 2026",
+  "October 2026",
+  "December 2026",
+];
+export const posts = [...postEntries].sort(
+  (first, second) => publicationOrder.indexOf(first.published) - publicationOrder.indexOf(second.published),
+);
+
 /** Whole minutes to read, at roughly 200 words per minute. */
 export const readingMinutes = (post) => {
   const words = post.content
@@ -324,10 +407,3 @@ export const readingMinutes = (post) => {
     .split(/\s+/).length;
   return Math.max(1, Math.round(words / 200));
 };
-
-export const formatPostDate = (iso) =>
-  new Date(`${iso}T00:00:00`).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });

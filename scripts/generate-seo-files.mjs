@@ -11,7 +11,7 @@ const base = siteConfig.siteUrl.replace(/\/$/, "");
 const urls = [
   { path: "/", priority: "1.0" },
   ...projects.map((p) => ({ path: `/projects/${p.id}`, priority: "0.7" })),
-  ...posts.map((p) => ({ path: `/writing/${p.slug}`, lastmod: p.updatedAt || p.date, priority: "0.6" })),
+  ...posts.map((p) => ({ path: `/writing/${p.slug}`, priority: "0.6" })),
 ];
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>

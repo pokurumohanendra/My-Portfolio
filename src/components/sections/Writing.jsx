@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import Section from "../ui/Section";
 import RowItem from "../ui/RowItem";
 import Badge from "../ui/Badge";
-import { posts, readingMinutes, formatPostDate } from "../../data/posts";
+import { posts, readingMinutes } from "../../data/posts";
 
 export default function Writing() {
   return (
@@ -18,8 +18,8 @@ export default function Writing() {
             key={post.slug}
             meta={
               <>
-                <p className="font-mono text-sm text-ink-2">{formatPostDate(post.date)}</p>
-                <p className="text-sm text-ink-3 mt-1">{readingMinutes(post)} min read</p>
+                <p className="font-mono text-sm text-ink-2">{post.published}</p>
+                <p className="mt-1 text-sm text-ink-3">{readingMinutes(post)} min read</p>
               </>
             }
           >

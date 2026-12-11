@@ -20,8 +20,8 @@ export const siteConfig = {
   social: {
     github: "https://github.com/pokurumohanendra",
     linkedin: "https://www.linkedin.com/in/pokuru-mohanendra/",
+    leetcode: "https://leetcode.com/u/MohanendraPokuru/",
     // twitter: "",
-    // leetcode: "",
   },
 
   seo: {

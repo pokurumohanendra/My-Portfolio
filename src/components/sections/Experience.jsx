@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { HiChevronDown } from "react-icons/hi";
 import Section from "../ui/Section";
 import RowItem from "../ui/RowItem";
@@ -6,6 +7,7 @@ import BulletList from "../ui/BulletList";
 import Badge from "../ui/Badge";
 import ExternalLink from "../ui/ExternalLink";
 import { experience } from "../../data/experience";
+import { expandPanel } from "../../animations/variants";
 
 function ProjectBlock({ proj, panelId, defaultOpen }) {
   const [open, setOpen] = useState(defaultOpen);
@@ -32,16 +34,28 @@ function ProjectBlock({ proj, panelId, defaultOpen }) {
         />
       </button>
 
-      {open && (
-        <div id={panelId} className="pb-6">
+      <AnimatePresence initial={false}>
+        {open && (
+        <motion.div
+          id={panelId}
+          key="panel"
+          variants={expandPanel}
+          initial="hidden"
+          animate="visible"
+          exit="exit"
+          className="overflow-hidden"
+        >
+          <div className="pb-6">
           <BulletList items={proj.points} className="mb-4" />
           <div className="flex flex-wrap gap-2">
             {proj.stack.map((tech) => (
               <Badge key={tech}>{tech}</Badge>
             ))}
           </div>
-        </div>
-      )}
+          </div>
+        </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -53,9 +67,10 @@ export default function Experience() {
       title="Experience"
       subtitle="Production applications I've helped build and ship."
     >
-      {experience.map((item) => (
+      {experience.map((item, index) => (
         <RowItem
           key={item.id}
+          index={index}
           meta={
             <>
               <p className="font-mono text-sm text-ink-2">{item.duration}</p>

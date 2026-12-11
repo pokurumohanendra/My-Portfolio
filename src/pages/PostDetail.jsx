@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { FaArrowLeft } from "react-icons/fa";
 import Badge from "../components/ui/Badge";
 import Seo from "../components/shared/Seo";
-import { posts, readingMinutes, formatPostDate } from "../data/posts";
+import { posts, readingMinutes } from "../data/posts";
 
 function Block({ block }) {
   switch (block.type) {
@@ -71,11 +71,8 @@ export default function PostDetail() {
 
         <header className="mt-8 max-w-3xl">
           <p className="eyebrow mb-3">
-            {formatPostDate(post.date)} · {readingMinutes(post)} min read
+            {post.published} · {readingMinutes(post)} min read
           </p>
-          {post.updatedAt && post.updatedAt !== post.date && (
-            <p className="text-sm text-ink-3 mb-3">Updated {formatPostDate(post.updatedAt)}</p>
-          )}
           <h1 className="text-4xl sm:text-5xl text-ink">{post.title}</h1>
           <p className="mt-5 text-xl text-ink-2 leading-relaxed">{post.summary}</p>
           <div className="mt-6 flex flex-wrap gap-2">
