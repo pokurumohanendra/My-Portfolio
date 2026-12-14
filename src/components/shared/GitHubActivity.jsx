@@ -52,6 +52,11 @@ export default function GitHubActivity() {
             Repositories with recent pushes; dates show the latest commit on each default branch.
             GitHub data is cached and refreshes periodically.
           </p>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-3">
+            <span className="font-medium text-ink-2">Beyond public GitHub:</span>{" "}
+            I also build private production systems and client projects. Explore the case
+            studies above for architecture, responsibilities, and measurable outcomes.
+          </p>
         </div>
         <ExternalLink href={siteConfig.social.github} className="link inline-flex items-center gap-2 text-sm">
           <FaGithub aria-hidden="true" /> View profile
